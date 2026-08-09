@@ -1,0 +1,19 @@
+{
+  "name": "AI Playground — Discover. Create. Remember. Play.",
+  "short_name": "AI Playground",
+  "description": "Senior-friendly interactive activities, vintage jukebox, family living frame, trivia, and memory keepsakes for older adults, families, and senior living communities.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "landscape-primary",
+  "background_color": "#FAF7F2",
+  "theme_color": "#CFA723",
+  "categories": ["entertainment", "lifestyle", "education", "family"],
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,10 +1,12 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { Sparkles, Users, Heart, Play, ShieldCheck, Video, ArrowRight, CheckCircle2, Tv, Clock, Printer, Flame, Eye, Dices, Moon, Mic, Calendar } from 'lucide-react';
 import { activitiesData } from '../data/activities';
 import { DailySparkHub } from '../components/daily/DailySparkHub';
 import { VisualWonderStream } from '../components/daily/VisualWonderStream';
 import { MagicSurpriseSpinner } from '../components/activities/MagicSurpriseSpinner';
 import { DecadeSelectorBar } from '../components/common/DecadeSelectorBar';
+import { useTvRemoteNavigation, TvNavigableItem } from '../hooks/useTvRemoteNavigation';
+import { useAccessibility } from '../context/AccessibilityContext';
 
 interface HomePageProps {
   onNavigate: (view: string) => void;
@@ -20,6 +22,8 @@ interface ShowcaseCategoryItem {
 }
 
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectActivitySlug }) => {
+  const { settings } = useAccessibility();
+
   const showcaseCategories: ShowcaseCategoryItem[] = [
     { title: '🪵 Sundowning Calming Lounge', desc: 'Crackling fireplace, purring kitten & rhythmic breathing for dementia and evening calm', icon: '🪵', customView: 'calming' },
     { title: '🎙️ "My Life Wisdom" Podcast', desc: '1-click audio podcast of Grandpa’s life advice and stories emailed to family', icon: '🎙️', customView: 'wisdom-podcast' },
@@ -38,6 +42,25 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectActivity
     { title: '🖼️ Heirloom Living Frame™', desc: 'Continuous ambient family photo stream from children and grandchildren with voice notes', icon: '🖼️', customView: 'aura-slideshow' },
     { title: '🎨 Heirloom Scrapbook Studio', desc: 'Design keepsake albums with pressed flowers, stickers & printable PDF export', icon: '🎨', customView: 'scrapbook' },
   ];
+
+  // TV Remote Navigation Map
+  const tvItems: TvNavigableItem[] = useMemo(() => {
+    return showcaseCategories.map((card, idx) => ({
+      id: `tv-card-${idx}`,
+      onSelect: () => {
+        if (card.customView) {
+          onNavigate(card.customView);
+        } else if (card.slug) {
+          onSelectActivitySlug(card.slug);
+        }
+      }
+    }));
+  }, [showcaseCategories, onNavigate, onSelectActivitySlug]);
+
+  const { focusedIndex } = useTvRemoteNavigation(tvItems, {
+    columns: 3,
+    enabled: true,
+  });
 
   return (
     <div className="space-y-8 sm:space-y-14 md:space-y-20 py-4 sm:py-8 px-3 sm:px-6 max-w-7xl mx-auto overflow-hidden">
@@ -163,18 +186,23 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectActivity
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {showcaseCategories.map((card, idx) => (
-            <div
-              key={idx}
-              onClick={() => {
-                if (card.customView) {
-                  onNavigate(card.customView);
-                } else if (card.slug) {
-                  onSelectActivitySlug(card.slug);
-                }
-              }}
-              className="card-senior-interactive flex flex-col justify-between space-y-4 group"
-            >
+          {showcaseCategories.map((card, idx) => {
+            const isTvFocused = focusedIndex === idx;
+            return (
+              <div
+                key={idx}
+                id={`tv-card-${idx}`}
+                onClick={() => {
+                  if (card.customView) {
+                    onNavigate(card.customView);
+                  } else if (card.slug) {
+                    onSelectActivitySlug(card.slug);
+                  }
+                }}
+                className={`card-senior-interactive flex flex-col justify-between space-y-4 group transition-all duration-300 ${
+                  isTvFocused ? 'tv-focused ring-4 ring-amber-400 scale-[1.03] shadow-2xl border-amber-500 bg-amber-50/20' : ''
+                }`}
+              >
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="text-4xl group-hover:scale-110 transition-transform">
@@ -196,7 +224,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectActivity
                 <span>Start this activity</span> <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </div>
             </div>
-          ))}
+          );
+        })}
         </div>
       </section>
 

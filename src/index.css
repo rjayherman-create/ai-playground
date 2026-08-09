@@ -147,6 +147,41 @@
   color: #F8FAFC !important;
 }
 
+/* Smart TV & TV Remote Mode */
+body.tv-mode {
+  font-size: 24px !important;
+  background-color: #07131F !important;
+  color: #F8FAFC !important;
+}
+
+body.tv-mode .card-senior,
+body.tv-mode .card-senior-interactive {
+  background-color: #0F2338 !important;
+  border: 3px solid #334155 !important;
+  color: #FFFFFF !important;
+}
+
+body.tv-mode .card-senior:hover,
+body.tv-mode .card-senior-interactive:hover,
+body.tv-mode .tv-focused,
+.tv-focused {
+  border-color: #F59E0B !important;
+  box-shadow: 0 0 0 4px #FBBF24, 0 25px 50px -12px rgba(0, 0, 0, 0.7) !important;
+  transform: scale(1.03) !important;
+  z-index: 20 !important;
+}
+
+body.tv-mode h1,
+body.tv-mode h2,
+body.tv-mode h3 {
+  color: #FEF08A !important;
+}
+
+body.tv-mode p,
+body.tv-mode span {
+  color: #E2E8F0 !important;
+}
+
 .presentation-mode .presentation-card {
   background-color: #0F2338 !important;
   border: 3px solid #FBBF24 !important;

@@ -36,7 +36,7 @@ export const Header: React.FC<HeaderProps> = ({
   onOpenVoiceModal,
   onOpenAccountSetup
 }) => {
-  const { speakText, settings, setFontSize, toggleHighContrast, toggleWarmSepia } = useAccessibility();
+  const { speakText, settings, setFontSize, toggleHighContrast, toggleWarmSepia, toggleTvMode } = useAccessibility();
   const profile = storage.getProfile();
 
   // Dropdown states
@@ -76,7 +76,7 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
         </div>
 
-        {/* Desktop Controls (Font scaling, Reading comfort, Accounts, Voice) */}
+        {/* Desktop Controls (Font scaling, Reading comfort, TV mode, Accounts, Voice) */}
         <div className="hidden lg:flex items-center gap-2.5">
           {/* Font Size Switcher */}
           <div className="flex items-center gap-1 bg-stone-100 p-1 rounded-2xl border border-stone-300">
@@ -120,6 +120,20 @@ export const Header: React.FC<HeaderProps> = ({
             title="Toggle Warm Sepia Reading Comfort mode"
           >
             <span>📜 Reading Comfort</span>
+          </button>
+
+          {/* Smart TV Mode Toggle */}
+          <button
+            onClick={toggleTvMode}
+            className={`btn-senior text-xs font-black px-3 py-1.5 border-2 transition-all ${
+              settings.isTvMode
+                ? 'bg-amber-400 text-stone-950 border-amber-500 shadow-md ring-2 ring-amber-300'
+                : 'bg-stone-100 text-stone-800 border-stone-300 hover:bg-stone-200'
+            }`}
+            title="Toggle Smart TV Mode with Remote D-Pad Navigation & Big Screen Fonts"
+          >
+            <Tv className="w-3.5 h-3.5 text-amber-700" />
+            <span>📺 TV Mode</span>
           </button>
 
           {/* High Contrast Toggle */}
@@ -550,6 +564,15 @@ export const Header: React.FC<HeaderProps> = ({
                 }`}
               >
                 🌓 Contrast
+              </button>
+
+              <button
+                onClick={toggleTvMode}
+                className={`px-3 py-1.5 rounded-xl text-xs font-bold ${
+                  settings.isTvMode ? 'bg-amber-400 text-stone-950 font-black ring-2 ring-amber-300' : 'bg-stone-100 border'
+                }`}
+              >
+                📺 TV Mode
               </button>
             </div>
           </div>

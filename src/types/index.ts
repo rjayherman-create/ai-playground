@@ -4,6 +4,7 @@ export interface AccessibilitySettings {
   fontSize: FontSizeOption;
   highContrast: boolean;
   warmSepia?: boolean;
+  isTvMode?: boolean;
   readAloud: boolean;
   captions: boolean;
   reduceMotion: boolean;

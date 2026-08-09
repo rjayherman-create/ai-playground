@@ -6,6 +6,7 @@ interface AccessibilityContextType {
   setFontSize: (size: FontSizeOption) => void;
   toggleHighContrast: () => void;
   toggleWarmSepia: () => void;
+  toggleTvMode: () => void;
   toggleReadAloud: () => void;
   toggleCaptions: () => void;
   toggleReduceMotion: () => void;
@@ -70,13 +71,14 @@ export const AccessibilityProvider: React.FC<{ children: React.ReactNode }> = ({
       html.style.fontSize = isMobile ? '19px' : '24px';
     }
 
-    body.classList.remove('font-normal', 'font-large', 'font-xl', 'high-contrast-mode', 'warm-sepia-mode', 'reduce-motion-mode');
+    body.classList.remove('font-normal', 'font-large', 'font-xl', 'high-contrast-mode', 'warm-sepia-mode', 'tv-mode', 'reduce-motion-mode');
     
     if (settings.fontSize === 'normal') body.classList.add('font-normal');
     if (settings.fontSize === 'large') body.classList.add('font-large');
     if (settings.fontSize === 'extra-large') body.classList.add('font-xl');
     if (settings.highContrast) body.classList.add('high-contrast-mode');
     if (settings.warmSepia) body.classList.add('warm-sepia-mode');
+    if (settings.isTvMode) body.classList.add('tv-mode');
     if (settings.reduceMotion) body.classList.add('reduce-motion-mode');
   }, [settings]);
 
@@ -90,6 +92,10 @@ export const AccessibilityProvider: React.FC<{ children: React.ReactNode }> = ({
 
   const toggleWarmSepia = () => {
     setSettings((prev) => ({ ...prev, warmSepia: !prev.warmSepia, highContrast: false }));
+  };
+
+  const toggleTvMode = () => {
+    setSettings((prev) => ({ ...prev, isTvMode: !prev.isTvMode }));
   };
 
   const toggleReadAloud = () => {
@@ -236,6 +242,7 @@ export const AccessibilityProvider: React.FC<{ children: React.ReactNode }> = ({
         setFontSize,
         toggleHighContrast,
         toggleWarmSepia,
+        toggleTvMode,
         toggleReadAloud,
         toggleCaptions,
         toggleReduceMotion,

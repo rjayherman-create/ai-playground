@@ -1,6 +1,6 @@
 import React from 'react';
 import { useAccessibility } from '../../context/AccessibilityContext';
-import { Type, Eye, Volume2, Subtitles, ZapOff, RotateCcw } from 'lucide-react';
+import { Type, Eye, Volume2, Subtitles, ZapOff, RotateCcw, Tv } from 'lucide-react';
 
 export const AccessibilityBar: React.FC = () => {
   const {
@@ -8,6 +8,7 @@ export const AccessibilityBar: React.FC = () => {
     setFontSize,
     toggleHighContrast,
     toggleWarmSepia,
+    toggleTvMode,
     toggleReadAloud,
     toggleCaptions,
     toggleReduceMotion,
@@ -91,6 +92,20 @@ export const AccessibilityBar: React.FC = () => {
         >
           <Eye className="w-3.5 h-3.5" />
           {settings.highContrast ? 'High Contrast: ON' : 'High Contrast'}
+        </button>
+
+        {/* Smart TV Mode */}
+        <button
+          onClick={toggleTvMode}
+          className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all border ${
+            settings.isTvMode
+              ? 'bg-amber-400 text-stone-950 border-amber-300 shadow-sm font-black'
+              : 'bg-stone-800 text-stone-200 border-stone-700 hover:bg-stone-700'
+          }`}
+          title="Toggle Smart TV Mode with Remote D-Pad Navigation & Big Screen Display"
+        >
+          <Tv className="w-3.5 h-3.5" />
+          {settings.isTvMode ? '📺 TV Mode: ON' : '📺 TV Mode'}
         </button>
 
         {/* Read Page Aloud */}

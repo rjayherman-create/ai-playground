@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { AccessibilityProvider } from './context/AccessibilityContext';
+import { AccessibilityProvider, useAccessibility } from './context/AccessibilityContext';
 import { AccessibilityBar } from './components/accessibility/AccessibilityBar';
 import { Header } from './components/common/Header';
 import { Footer } from './components/common/Footer';
@@ -7,6 +7,7 @@ import { CaptionsBar } from './components/common/CaptionsBar';
 import { VoiceModal } from './components/common/VoiceModal';
 import { AccountSetupModal } from './components/auth/AccountSetupModal';
 import { FloatingSeniorHelper } from './components/common/FloatingSeniorHelper';
+import { TvModeBanner } from './components/common/TvModeBanner';
 
 // Pages
 import { HomePage } from './pages/HomePage';
@@ -49,6 +50,7 @@ import { activitiesData } from './data/activities';
 import { GroupSession, ActivityDefinition } from './types';
 
 export const AppContent: React.FC = () => {
+  const { settings, toggleTvMode } = useAccessibility();
   const [currentView, setCurrentView] = useState<string>('home');
   const [activeActivitySlug, setActiveActivitySlug] = useState<string | null>(null);
   const [activeGroupSession, setActiveGroupSession] = useState<GroupSession | null>(null);
@@ -309,6 +311,9 @@ export const AppContent: React.FC = () => {
 
       {/* Floating Quick Access Helper (Back to Top & Speak) */}
       <FloatingSeniorHelper onOpenVoiceModal={() => setIsVoiceModalOpen(true)} />
+
+      {/* Smart TV Remote Banner & Fullscreen Guide */}
+      <TvModeBanner isTvMode={!!settings.isTvMode} onToggleTvMode={toggleTvMode} />
 
       {/* 3 Account Types Setup Modal */}
       <AccountSetupModal
