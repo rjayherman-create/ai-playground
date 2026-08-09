@@ -42,6 +42,7 @@ import { SundowningCalmingStudio } from './components/wellness/SundowningCalming
 import { MonthlyCalendarPosterGenerator } from './components/director/MonthlyCalendarPosterGenerator';
 import { GrandparentWisdomPodcast } from './components/family/GrandparentWisdomPodcast';
 import { LoungeTvAutoPilot } from './components/media/LoungeTvAutoPilot';
+import { ContentLibraryManager } from './components/admin/ContentLibraryManager';
 
 // Components
 import { ActivityRunner } from './components/activities/ActivityRunner';
@@ -295,6 +296,12 @@ export const AppContent: React.FC = () => {
 
         {currentView === 'admin' && (
           <AdminPage />
+        )}
+
+        {currentView === 'content-library' && (
+          <ContentLibraryManager
+            onBack={() => handleNavigate('home')}
+          />
         )}
 
         {currentView === 'activity-runner' && currentActivityDef && (

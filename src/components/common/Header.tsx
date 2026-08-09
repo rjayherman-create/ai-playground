@@ -497,6 +497,17 @@ export const Header: React.FC<HeaderProps> = ({
                       <div className="text-[11px] text-stone-500">Voice-first home & family mode</div>
                     </div>
                   </button>
+
+                  <button
+                    onClick={() => handleItemClick('content-library')}
+                    className="w-full text-left p-3 rounded-2xl hover:bg-amber-50 flex items-center gap-3 transition-colors border-t border-stone-100"
+                  >
+                    <span className="text-2xl">📚</span>
+                    <div>
+                      <div className="font-extrabold text-amber-950 text-sm">Content Library & Storage Studio</div>
+                      <div className="text-[11px] text-amber-700">PostgreSQL DB & Bucket Media Builder</div>
+                    </div>
+                  </button>
                 </div>
               )}
             </div>
@@ -715,6 +726,12 @@ export const Header: React.FC<HeaderProps> = ({
               className="p-3 rounded-2xl bg-white border text-left flex items-center gap-2 hover:bg-amber-50"
             >
               <span>📁</span> My Stuff
+            </button>
+            <button
+              onClick={() => handleItemClick('content-library')}
+              className="p-3 rounded-2xl bg-amber-100 border-2 border-amber-400 text-left flex items-center gap-2 hover:bg-amber-200"
+            >
+              <span>📚</span> Content Library & DB
             </button>
           </div>
         </div>
