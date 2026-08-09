@@ -612,7 +612,19 @@ export const Header: React.FC<HeaderProps> = ({
               onClick={() => handleItemClick('music-services')}
               className="p-3 rounded-2xl bg-white border text-left flex items-center gap-2 hover:bg-amber-50"
             >
-              <span>🎵</span> Spotify & Jukebox
+              <span>🎵</span> Spotify & Pandora
+            </button>
+            <button
+              onClick={() => handleItemClick('jukebox')}
+              className="p-3 rounded-2xl bg-white border text-left flex items-center gap-2 hover:bg-amber-50"
+            >
+              <span>📻</span> Golden Jukebox
+            </button>
+            <button
+              onClick={() => handleItemClick('tv-theater')}
+              className="p-3 rounded-2xl bg-white border text-left flex items-center gap-2 hover:bg-amber-50"
+            >
+              <span>🎬</span> Classic TV
             </button>
             <button
               onClick={() => handleItemClick('karaoke')}
@@ -631,6 +643,18 @@ export const Header: React.FC<HeaderProps> = ({
               className="p-3 rounded-2xl bg-white border text-left flex items-center gap-2 hover:bg-amber-50"
             >
               <span>🎙️</span> Wisdom Podcast
+            </button>
+            <button
+              onClick={() => handleItemClick('scrapbook')}
+              className="p-3 rounded-2xl bg-white border text-left flex items-center gap-2 hover:bg-amber-50"
+            >
+              <span>🎨</span> Scrapbook Studio
+            </button>
+            <button
+              onClick={() => handleItemClick('family')}
+              className="p-3 rounded-2xl bg-white border text-left flex items-center gap-2 hover:bg-amber-50"
+            >
+              <span>📖</span> Family Story
             </button>
             <button
               onClick={() => handleItemClick('calming')}
@@ -669,10 +693,22 @@ export const Header: React.FC<HeaderProps> = ({
               <span>🧘</span> Chair Yoga
             </button>
             <button
+              onClick={() => handleItemClick('calendar-poster')}
+              className="p-3 rounded-2xl bg-white border text-left flex items-center gap-2 hover:bg-amber-50"
+            >
+              <span>📅</span> Calendar Poster
+            </button>
+            <button
               onClick={() => handleItemClick('director')}
               className="p-3 rounded-2xl bg-white border text-left flex items-center gap-2 hover:bg-amber-50"
             >
-              <span>🏢</span> Director Dashboard
+              <span>🏢</span> Director Hub
+            </button>
+            <button
+              onClick={() => handleItemClick('home-health')}
+              className="p-3 rounded-2xl bg-white border text-left flex items-center gap-2 hover:bg-amber-50"
+            >
+              <span>🩺</span> Home Health Hub
             </button>
             <button
               onClick={() => handleItemClick('my-stuff')}
