@@ -149,9 +149,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectActivity
 
       {/* 1. Visual Wonder Stream (Top Hero Visual Discovery & Excitement) */}
       <section>
-        <VisualWonderStream
-          onSelectActivity={onSelectActivitySlug}
-        />
+        <VisualWonderStream />
       </section>
 
       {/* 2. Daily Spark & "My Daily 4" Morning Habits Hub */}

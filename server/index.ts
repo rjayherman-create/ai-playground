@@ -63,6 +63,36 @@ app.post('/api/ai/generate-text', async (req: Request, res: Response) => {
       }
     }
 
+    // Google Gemini API fallback / alternative
+    if (process.env.GEMINI_API_KEY) {
+      const geminiRes = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${process.env.GEMINI_API_KEY}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [
+              {
+                parts: [
+                  {
+                    text: `You are the gentle, warm, and highly engaging voice of AI Playground for older adults, senior communities, and families. Communicate in clear, respectful, friendly English with zero technical jargon. Answer: ${prompt}`
+                  }
+                ]
+              }
+            ]
+          })
+        }
+      );
+
+      if (geminiRes.ok) {
+        const geminiData = await geminiRes.json();
+        const geminiText = geminiData.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (geminiText) {
+          return res.json({ text: geminiText });
+        }
+      }
+    }
+
     // Default senior-friendly text generation
     const reply = `Here is what AI Playground created for you:
 ${prompt.includes('recipe') ? 'A treasured family heirloom recipe organized with love, warmth, and step-by-step directions.' : 'A wonderful story and memory to share with your family and community.'}
