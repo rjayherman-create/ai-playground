@@ -1,0 +1,172 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-page: #FAF7F2;
+    --card-bg: #FFFFFF;
+    --text-main: #1E293B;
+    --text-muted: #64748B;
+    --border-subtle: #E2D9CE;
+    --brand-gold: #CFA723;
+    --brand-navy: #102A43;
+    --brand-terracotta: #B84732;
+    --brand-sage: #476A4E;
+    
+    font-size: 18px; /* High legibility baseline for seniors */
+    line-height: 1.6;
+  }
+
+  /* Font Scaling Modes */
+  body.font-normal {
+    font-size: 17px;
+  }
+
+  body.font-large {
+    font-size: 20px;
+  }
+
+  body.font-xl {
+    font-size: 24px;
+  }
+
+  /* Warm Sepia / Reading Comfort Mode */
+  body.warm-sepia-mode {
+    background-color: #FBF6EB !important;
+    color: #1A140E !important;
+  }
+
+  body.warm-sepia-mode .bg-white,
+  body.warm-sepia-mode .bg-playground-50,
+  body.warm-sepia-mode .bg-amber-50,
+  body.warm-sepia-mode .bg-stone-50 {
+    background-color: #FFFDF8 !important;
+    color: #1A140E !important;
+    border-color: #D6C29E !important;
+  }
+
+  body.warm-sepia-mode .text-navy-950,
+  body.warm-sepia-mode .text-stone-900 {
+    color: #211910 !important;
+  }
+
+  /* High Contrast Mode */
+  body.high-contrast-mode {
+    background-color: #0A1118 !important;
+    color: #FFFFFF !important;
+  }
+
+  body.high-contrast-mode .bg-white,
+  body.high-contrast-mode .bg-playground-50,
+  body.high-contrast-mode .bg-amber-50,
+  body.high-contrast-mode .bg-stone-50 {
+    background-color: #121E2B !important;
+    color: #FFFFFF !important;
+    border-color: #FCD34D !important;
+  }
+
+  body.high-contrast-mode .text-slate-600,
+  body.high-contrast-mode .text-slate-500,
+  body.high-contrast-mode .text-stone-600,
+  body.high-contrast-mode .text-stone-500,
+  body.high-contrast-mode .text-stone-700 {
+    color: #F1F5F9 !important;
+  }
+
+  body.high-contrast-mode .text-navy-950 {
+    color: #FEF08A !important;
+  }
+
+  body.high-contrast-mode button,
+  body.high-contrast-mode a.btn {
+    border: 2px solid #FCD34D !important;
+  }
+
+  /* Reduced Motion Mode */
+  body.reduce-motion-mode *,
+  body.reduce-motion-mode *::before,
+  body.reduce-motion-mode *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Accessible Button & Touch Target standard */
+.btn-senior {
+  @apply min-h-[52px] min-w-[52px] px-6 py-3 rounded-2xl font-bold tracking-wide transition-all active:scale-[0.98] flex items-center justify-center gap-3 text-center shadow-sm cursor-pointer select-none;
+}
+
+.btn-senior-lg {
+  @apply min-h-[64px] min-w-[64px] px-8 py-4 rounded-2xl text-xl font-extrabold tracking-wide transition-all active:scale-[0.98] flex items-center justify-center gap-4 text-center shadow-md cursor-pointer select-none;
+}
+
+.card-senior {
+  @apply bg-white rounded-3xl p-6 md:p-8 border-2 border-[#EADFCF] shadow-warm-md hover:shadow-warm-lg transition-all;
+}
+
+.card-senior-interactive {
+  @apply bg-white rounded-3xl p-6 md:p-8 border-2 border-[#EADFCF] shadow-warm-md hover:shadow-warm-lg hover:border-amber-500 hover:-translate-y-1 transition-all cursor-pointer;
+}
+
+/* Group Presentation Mode (Big Screen TV / Projector Display) */
+.presentation-mode {
+  font-size: 26px !important;
+  line-height: 1.5;
+  background-color: #07131F !important;
+  color: #F8FAFC !important;
+}
+
+.presentation-mode .presentation-card {
+  background-color: #0F2338 !important;
+  border: 3px solid #FBBF24 !important;
+  color: #FFFFFF !important;
+}
+
+.presentation-mode .presentation-title {
+  font-size: 3rem !important;
+  line-height: 1.2;
+  font-weight: 800;
+  color: #FEF08A !important;
+}
+
+.presentation-mode .presentation-question {
+  font-size: 2.25rem !important;
+  line-height: 1.35;
+  color: #FFFFFF !important;
+}
+
+.presentation-mode .presentation-option {
+  font-size: 1.75rem !important;
+  min-height: 80px;
+}
+
+/* Clean Print Styles for Activity Guides & Calendars */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 14pt !important;
+  }
+
+  .no-print,
+  nav,
+  footer,
+  .accessibility-toolbar,
+  button:not(.print-keep) {
+    display: none !important;
+  }
+
+  .printable-activity-sheet {
+    display: block !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .print-page-break {
+    page-break-after: always;
+  }
+}
