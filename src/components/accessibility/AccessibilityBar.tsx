@@ -18,13 +18,13 @@ export const AccessibilityBar: React.FC = () => {
 
   return (
     <div
-      className="accessibility-toolbar bg-stone-900 text-stone-100 px-4 py-2 text-sm border-b border-stone-800 flex flex-wrap items-center justify-between gap-3 select-none"
+      className="accessibility-toolbar bg-stone-900 text-stone-100 px-3 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm border-b border-stone-800 flex flex-wrap items-center justify-between gap-2 select-none"
       role="region"
       aria-label="Accessibility Controls"
     >
-      <div className="flex items-center gap-2">
-        <span className="text-amber-300 font-bold flex items-center gap-1.5 text-xs uppercase tracking-wider">
-          <Eye className="w-4 h-4" /> Reading Comfort:
+      <div className="flex items-center gap-1.5 sm:gap-2">
+        <span className="text-amber-300 font-bold flex items-center gap-1 text-[11px] sm:text-xs uppercase tracking-wider">
+          <Eye className="w-3.5 h-3.5" /> Reading:
         </span>
         
         {/* Font Size Options */}

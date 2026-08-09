@@ -14,21 +14,50 @@
     --brand-terracotta: #B84732;
     --brand-sage: #476A4E;
     
-    font-size: 18px; /* High legibility baseline for seniors */
-    line-height: 1.6;
+    font-size: 16px; /* Adaptive baseline */
+    line-height: 1.5;
+  }
+
+  html, body {
+    max-width: 100vw;
+    overflow-x: hidden;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (min-width: 640px) {
+    :root {
+      font-size: 18px;
+      line-height: 1.6;
+    }
   }
 
   /* Font Scaling Modes */
   body.font-normal {
-    font-size: 17px;
+    font-size: 15px;
+  }
+  @media (min-width: 640px) {
+    body.font-normal {
+      font-size: 16px;
+    }
   }
 
   body.font-large {
-    font-size: 20px;
+    font-size: 17px;
+  }
+  @media (min-width: 640px) {
+    body.font-large {
+      font-size: 20px;
+    }
   }
 
   body.font-xl {
-    font-size: 24px;
+    font-size: 19px;
+  }
+  @media (min-width: 640px) {
+    body.font-xl {
+      font-size: 24px;
+    }
   }
 
   /* Warm Sepia / Reading Comfort Mode */
@@ -93,21 +122,21 @@
   }
 }
 
-/* Accessible Button & Touch Target standard */
+/* Accessible Responsive Button & Touch Target standards */
 .btn-senior {
-  @apply min-h-[52px] min-w-[52px] px-6 py-3 rounded-2xl font-bold tracking-wide transition-all active:scale-[0.98] flex items-center justify-center gap-3 text-center shadow-sm cursor-pointer select-none;
+  @apply min-h-[44px] sm:min-h-[52px] px-3.5 sm:px-6 py-2 sm:py-3 rounded-2xl font-bold tracking-wide transition-all active:scale-[0.98] flex items-center justify-center gap-2 sm:gap-3 text-center shadow-sm cursor-pointer select-none text-xs sm:text-base;
 }
 
 .btn-senior-lg {
-  @apply min-h-[64px] min-w-[64px] px-8 py-4 rounded-2xl text-xl font-extrabold tracking-wide transition-all active:scale-[0.98] flex items-center justify-center gap-4 text-center shadow-md cursor-pointer select-none;
+  @apply min-h-[50px] sm:min-h-[64px] px-4 sm:px-8 py-2.5 sm:py-4 rounded-2xl text-sm sm:text-xl font-extrabold tracking-wide transition-all active:scale-[0.98] flex items-center justify-center gap-2 sm:gap-4 text-center shadow-md cursor-pointer select-none;
 }
 
 .card-senior {
-  @apply bg-white rounded-3xl p-6 md:p-8 border-2 border-[#EADFCF] shadow-warm-md hover:shadow-warm-lg transition-all;
+  @apply bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-8 border-2 border-[#EADFCF] shadow-warm-md hover:shadow-warm-lg transition-all;
 }
 
 .card-senior-interactive {
-  @apply bg-white rounded-3xl p-6 md:p-8 border-2 border-[#EADFCF] shadow-warm-md hover:shadow-warm-lg hover:border-amber-500 hover:-translate-y-1 transition-all cursor-pointer;
+  @apply bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-8 border-2 border-[#EADFCF] shadow-warm-md hover:shadow-warm-lg hover:border-amber-500 hover:-translate-y-1 transition-all cursor-pointer;
 }
 
 /* Group Presentation Mode (Big Screen TV / Projector Display) */

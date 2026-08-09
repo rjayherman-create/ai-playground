@@ -60,13 +60,14 @@ export const AccessibilityProvider: React.FC<{ children: React.ReactNode }> = ({
     // Apply root font-size scaling to HTML root so ALL rem units scale dynamically!
     const html = document.documentElement;
     const body = document.body;
+    const isMobile = typeof window !== 'undefined' && window.innerWidth < 640;
 
     if (settings.fontSize === 'normal') {
-      html.style.fontSize = '16px';
+      html.style.fontSize = isMobile ? '15px' : '16px';
     } else if (settings.fontSize === 'large') {
-      html.style.fontSize = '20px';
+      html.style.fontSize = isMobile ? '17px' : '20px';
     } else if (settings.fontSize === 'extra-large') {
-      html.style.fontSize = '24px';
+      html.style.fontSize = isMobile ? '19px' : '24px';
     }
 
     body.classList.remove('font-normal', 'font-large', 'font-xl', 'high-contrast-mode', 'warm-sepia-mode', 'reduce-motion-mode');

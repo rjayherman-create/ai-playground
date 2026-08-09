@@ -40,27 +40,27 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectActivity
   ];
 
   return (
-    <div className="space-y-20 py-8 px-4 sm:px-6 max-w-7xl mx-auto">
+    <div className="space-y-8 sm:space-y-14 md:space-y-20 py-4 sm:py-8 px-3 sm:px-6 max-w-7xl mx-auto overflow-hidden">
       {/* 1. Hero Section */}
-      <section className="text-center space-y-6 max-w-4xl mx-auto pt-6">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-100 border border-amber-300 text-stone-900 font-extrabold text-xs sm:text-sm shadow-sm">
+      <section className="text-center space-y-4 sm:space-y-6 max-w-4xl mx-auto pt-2 sm:pt-6">
+        <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 py-1 rounded-full bg-amber-100 border border-amber-300 text-stone-900 font-extrabold text-[11px] sm:text-sm shadow-sm">
           <span>✨</span> Welcome to AI Playground
         </div>
 
-        <h1 className="text-4xl sm:text-6xl font-black text-navy-950 tracking-tight leading-tight">
+        <h1 className="text-2xl sm:text-4xl md:text-6xl font-black text-navy-950 tracking-tight leading-tight">
           DISCOVER WHAT YOU CAN DO WITH AI
         </h1>
 
-        <p className="text-xl sm:text-2xl text-stone-700 font-serif italic max-w-3xl mx-auto leading-relaxed">
+        <p className="text-sm sm:text-xl md:text-2xl text-stone-700 font-serif italic max-w-3xl mx-auto leading-relaxed">
           “Play games. Create something. Explore memories. Learn new things. And discover AI together.”
         </p>
 
         {/* 3 Clear Setup Options */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 pt-6 text-left max-w-5xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-5 pt-4 sm:pt-6 text-left max-w-5xl mx-auto">
           {/* Option 1 */}
           <div
             onClick={() => onNavigate('director')}
-            className="card-senior border-4 border-amber-400 bg-white hover:bg-amber-50 cursor-pointer shadow-warm-md hover:scale-105 transition-all p-6 flex flex-col justify-between"
+            className="card-senior border-4 border-amber-400 bg-white hover:bg-amber-50 cursor-pointer shadow-warm-md hover:scale-[1.02] transition-all p-4 sm:p-6 flex flex-col justify-between"
           >
             <div className="space-y-2.5">
               <div className="flex items-center justify-between">
@@ -80,7 +80,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectActivity
           {/* Option 2 */}
           <div
             onClick={() => onNavigate('home-health')}
-            className="card-senior border-4 border-sky-400 bg-white hover:bg-sky-50 cursor-pointer shadow-warm-md hover:scale-105 transition-all p-6 flex flex-col justify-between"
+            className="card-senior border-4 border-sky-400 bg-white hover:bg-sky-50 cursor-pointer shadow-warm-md hover:scale-[1.02] transition-all p-4 sm:p-6 flex flex-col justify-between"
           >
             <div className="space-y-2.5">
               <div className="flex items-center justify-between">
@@ -89,7 +89,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectActivity
                   Option 2
                 </span>
               </div>
-              <h3 className="text-xl font-black text-navy-950">Home Healthcare Agency</h3>
+              <h3 className="text-lg sm:text-xl font-black text-navy-950">Home Healthcare Agency</h3>
               <p className="text-xs text-stone-600">1-on-1 client engagement, seated movement, dementia calming, and family visit reports.</p>
             </div>
             <div className="pt-4 border-t border-sky-200 text-xs font-bold text-sky-900 flex items-center gap-1">
@@ -100,7 +100,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectActivity
           {/* Option 3 */}
           <div
             onClick={() => onNavigate('individual')}
-            className="card-senior border-4 border-emerald-400 bg-white hover:bg-emerald-50 cursor-pointer shadow-warm-md hover:scale-105 transition-all p-6 flex flex-col justify-between"
+            className="card-senior border-4 border-emerald-400 bg-white hover:bg-emerald-50 cursor-pointer shadow-warm-md hover:scale-[1.02] transition-all p-4 sm:p-6 flex flex-col justify-between"
           >
             <div className="space-y-2.5">
               <div className="flex items-center justify-between">
